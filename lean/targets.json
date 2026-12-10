@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-142016-BB23-KimberlingA289004PellRewriteLengths",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $w_0=00$. To obtain $w_{n+1}$ from $w_n$, scan the input word once from left to right using the rules below.\n$$\n00\\mapsto0010,\\qquad 01\\mapsto001,\\qquad 10\\mapsto010.\n$$\nWhen a listed pair is encountered, write its image and consume both input symbols. At any other position, copy the current input symbol and advance by one. This retains a final unpaired symbol.\n\nIndependently, define the integer sequence $a(n)$ by the initial values\n$$\n(a(0),a(1),\\ldots,a(9))=(2,4,7,11,18,31,52,89,151,257).\n$$\nand by the following recurrence for each integer $n\\ge 0$.\n$$\na(n+10)=2a(n+9)-a(n+8)+2a(n+6)-a(n+5)+a(n+3)-a(n+2)-a(n).\n$$\n\nDoes $\\lvert w_n\\rvert=a(n)$ hold for every integer $n\\ge 0$?",
+          "title": "Kimberling’s OEIS A289004 conjecture on Pell word rewrite lengths",
+          "value": "The conjecture tests whether a fixed linear recurrence governs the length of the finite word after each greedy substitution pass."
+        },
+        "zh": {
+          "statement": "令 $w_0=00$。从左到右扫描输入字 $w_n$ 一次，按下列规则生成 $w_{n+1}$。\n$$\n00\\mapsto0010,\\qquad 01\\mapsto001,\\qquad 10\\mapsto010.\n$$\n遇到规则中的二字母块时，输出对应的像，并跳过这两个输入字母。在其余位置，直接复制当前输入字母并前进一位。末尾未配对的字母也照样复制。\n\n另外定义整数数列 $a(n)$，初值为\n$$\n(a(0),a(1),\\ldots,a(9))=(2,4,7,11,18,31,52,89,151,257).\n$$\n且对每个整数 $n\\ge 0$ 按下式递推。\n$$\na(n+10)=2a(n+9)-a(n+8)+2a(n+6)-a(n+5)+a(n+3)-a(n+2)-a(n).\n$$\n\n对每个整数 $n\\ge 0$，是否都有 $\\lvert w_n\\rvert=a(n)$？",
+          "title": "Kimberling 关于佩尔字贪心改写迭代长度的猜想（OEIS A289004）",
+          "value": "这条猜想检验一个固定的线性递推式能否描述每次贪心改写后有限字的长度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling"
+        ],
+        "locator": "OEIS A289004, COMMENTS (%C), the paragraph beginning “Conjecture: a(n) is the number of letters”. OFFSET (%O), FORMULA (%F) and MATHEMATICA (%t) specify the indexing and recurrence.",
+        "path": "README.md",
+        "prior_credit": "Clark Kimberling posed the length conjecture in OEIS A289004. The TrureTuring project refuted the equality over all indices in Lean as D5.S1.Words.KimberlingA289004Refutation.result at commit 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+        "revision": "71561f2540521c8cc6c977ffa9b256b4c32834bf",
+        "sha256": "41400c5ed6919fa571eff6862e0479784a1457d6d3ae74bd844c47678b8449c0"
+      },
+      "state": "preparing",
+      "target_digest": "03cc6e59d2dc99eb55fe11aedf08ea6c59cbdbb939d648bf305286218fa3d442"
+    }
+  }
 }
