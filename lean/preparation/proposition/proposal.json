@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $w_0=00$. To obtain $w_{n+1}$ from $w_n$, scan the input word once from left to right using the rules below.",
+      "id": "seed-and-iteration",
+      "lean_fragment": "private def a289004Word : Nat → List Bool\n  | 0 => [false, false]\n  | n+1 => a289004Rewrite (a289004Word n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n00\\mapsto0010,\\qquad 01\\mapsto001,\\qquad 10\\mapsto010.\n$$\nWhen a listed pair is encountered, write its image and consume both input symbols. At any other position, copy the current input symbol and advance by one. This retains a final unpaired symbol.",
+      "id": "matched-pairs",
+      "lean_fragment": "  | false :: false :: xs => false :: false :: true :: false :: a289004Rewrite xs\n  | false :: true :: xs => false :: false :: true :: a289004Rewrite xs\n  | true :: false :: xs => false :: true :: false :: a289004Rewrite xs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When a listed pair is encountered, write its image and consume both input symbols. At any other position, copy the current input symbol and advance by one. This retains a final unpaired symbol.",
+      "id": "unmatched-symbols",
+      "lean_fragment": "  | true :: true :: xs => true :: a289004Rewrite (true :: xs)\n  | [x] => [x]\n  | [] => []",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Independently, define the integer sequence $a(n)$ by the initial values\n$$\n(a(0),a(1),\\ldots,a(9))=(2,4,7,11,18,31,52,89,151,257).\n$$",
+      "id": "initial-vector",
+      "lean_fragment": "private def a289004Sequence : Nat → Int\n  | 0 => 2\n  | 1 => 4\n  | 2 => 7\n  | 3 => 11\n  | 4 => 18\n  | 5 => 31\n  | 6 => 52\n  | 7 => 89\n  | 8 => 151\n  | 9 => 257",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and by the following recurrence for each integer $n\\ge 0$.\n$$\na(n+10)=2a(n+9)-a(n+8)+2a(n+6)-a(n+5)+a(n+3)-a(n+2)-a(n).\n$$",
+      "id": "integer-recurrence",
+      "lean_fragment": "  | n+10 => 2*a289004Sequence (n+9) - a289004Sequence (n+8) +\n      2*a289004Sequence (n+6) - a289004Sequence (n+5) +\n      a289004Sequence (n+3) - a289004Sequence (n+2) - a289004Sequence n\ntermination_by n => n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The seed has index zero. The word length $\\lvert w_n\\rvert$ counts symbols and is viewed as an integer.",
+      "id": "length-and-indexing",
+      "lean_fragment": "private def a289004Length (n : Nat) : Int := (a289004Word n).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $\\lvert w_n\\rvert=a(n)$ hold for every integer $n\\ge 0$?",
+      "id": "universal-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : Nat, a289004Length n = a289004Sequence n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-71561f2540521c8cc6c977ffa9b256b4c32834bf",
+  "reading": {
+    "en": {
+      "contribution": "This target formalizes the zero-based finite words with their retained terminal symbols and compares their integer lengths with the prescribed OEIS sequence at every index.",
+      "credit": "Clark Kimberling posed the conjecture in OEIS A289004, whose entry is dated June 26, 2017. TrureTuring subsequently formalized the disproof in Lean.",
+      "motivation": "The conjecture compares two independently specified sequences, the symbol counts of finite greedy Pell-word rewrites and the terms of the published order-ten recurrence.",
+      "statement": "Let $w_0=00$. To obtain $w_{n+1}$ from $w_n$, scan the input word once from left to right using the rules below.\n$$\n00\\mapsto0010,\\qquad 01\\mapsto001,\\qquad 10\\mapsto010.\n$$\nWhen a listed pair is encountered, write its image and consume both input symbols. At any other position, copy the current input symbol and advance by one. This retains a final unpaired symbol.\n\nIndependently, define the integer sequence $a(n)$ by the initial values\n$$\n(a(0),a(1),\\ldots,a(9))=(2,4,7,11,18,31,52,89,151,257).\n$$\nand by the following recurrence for each integer $n\\ge 0$.\n$$\na(n+10)=2a(n+9)-a(n+8)+2a(n+6)-a(n+5)+a(n+3)-a(n+2)-a(n).\n$$\n\nDoes $\\lvert w_n\\rvert=a(n)$ hold for every integer $n\\ge 0$?",
+      "title": "Kimberling’s OEIS A289004 conjecture on Pell word rewrite lengths"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化从零起算的有限字迭代及其末尾保留规则，并在每个非负整数下标比较整数值的字长和 OEIS 数列值。",
+      "credit": "Clark Kimberling 在署期为 2017 年 6 月 26 日的 OEIS A289004 条目提出猜想。TrureTuring 后来给出 Lean 形式化否证。",
+      "motivation": "这条猜想比较两个独立定义的数列，即有限佩尔字贪心改写的字长，以及按 OEIS 给定十阶线性递推定义的各项。",
+      "statement": "令 $w_0=00$。从左到右扫描输入字 $w_n$ 一次，按下列规则生成 $w_{n+1}$。\n$$\n00\\mapsto0010,\\qquad 01\\mapsto001,\\qquad 10\\mapsto010.\n$$\n遇到规则中的二字母块时，输出对应的像，并跳过这两个输入字母。在其余位置，直接复制当前输入字母并前进一位。末尾未配对的字母也照样复制。\n\n另外定义整数数列 $a(n)$，初值为\n$$\n(a(0),a(1),\\ldots,a(9))=(2,4,7,11,18,31,52,89,151,257).\n$$\n且对每个整数 $n\\ge 0$ 按下式递推。\n$$\na(n+10)=2a(n+9)-a(n+8)+2a(n+6)-a(n+5)+a(n+3)-a(n+2)-a(n).\n$$\n\n对每个整数 $n\\ge 0$，是否都有 $\\lvert w_n\\rvert=a(n)$？",
+      "title": "Kimberling 关于佩尔字贪心改写迭代长度的猜想（OEIS A289004）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-142016-BB23-KimberlingA289004PellRewriteLengths",
+  "review_scope": {
+    "boundary_cases": "The first word is 00 at index zero. Empty and singleton suffixes are handled explicitly, and an unlisted pair advances by one. The recurrence begins at index ten after the complete ten-value initial block.",
+    "correspondence": {
+      "conclusion": "For every natural index the integer-valued symbol count of the iterated word equals the term of the prescribed sequence at that same index.",
+      "correspondence": "Lean uses finite lists of Bool, maps false to 0 and true to 1, uses Nat for the zero-based indices, and views both sequence values and word lengths in Int. The constructor cases and coefficients agree with the frozen manuscript.",
+      "definitions": "Iterate the three specified binary rewrite rules in one left-to-right pass per step, consuming a pair on a match and copying one symbol otherwise. Define a separately by the zero-based initial vector and the signed order-ten recurrence.",
+      "hypotheses": "The seed is the word 00 at index zero, and each index is a nonnegative integer. The rewrite convention, initial vector, and recurrence are fixed definitions.",
+      "reviewer": "site-review-bcVdj_dAw2WisjQ_ZsPpTYJb55SfU4ONUSbnMHLLn7M",
+      "scope": "The target covers the complete A289004 all-index conjecture. The least disagreement, a corrected recurrence, and the assertions attached to A289035 and A289239 are separate questions.",
+      "source_statement": "The COMMENTS paragraph in OEIS A289004 asks for the asserted equality between the length of the finite nth iterate from 00 and the nth term of the sequence. The pinned archive records the A289001 scan and retention convention."
+    },
+    "dependencies": "The two fixed sequences are defined independently. The target uses Mathlib and finite-list and integer operations. The pinned TrureTuring theorem is cited in the separate proposed disproof.",
+    "domains": "Finite words are lists of binary symbols. The iteration and recurrence indices range over Nat, and lengths and recurrence terms are compared as integers.",
+    "nonvacuity": "The seed and total pass generate a finite word at every natural index, and the initial block and lower-index recurrence define every sequence term. Thus every index has a concrete comparison.",
+    "preparer": "site-publication-71561f2540521c8cc6c977ffa9b256b4c32834bf",
+    "reviewer": "site-review-bcVdj_dAw2WisjQ_ZsPpTYJb55SfU4ONUSbnMHLLn7M",
+    "source_sha256": "41400c5ed6919fa571eff6862e0479784a1457d6d3ae74bd844c47678b8449c0",
+    "target_digest": "03cc6e59d2dc99eb55fe11aedf08ea6c59cbdbb939d648bf305286218fa3d442"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling"
+    ],
+    "locator": "OEIS A289004, COMMENTS (%C), the paragraph beginning “Conjecture: a(n) is the number of letters”. OFFSET (%O), FORMULA (%F) and MATHEMATICA (%t) specify the indexing and recurrence.",
+    "path": "README.md",
+    "prior_credit": "Clark Kimberling posed the length conjecture in OEIS A289004. The TrureTuring project refuted the equality over all indices in Lean as D5.S1.Words.KimberlingA289004Refutation.result at commit 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+    "revision": "71561f2540521c8cc6c977ffa9b256b4c32834bf",
+    "sha256": "41400c5ed6919fa571eff6862e0479784a1457d6d3ae74bd844c47678b8449c0"
+  },
+  "source_digest": "41400c5ed6919fa571eff6862e0479784a1457d6d3ae74bd844c47678b8449c0",
+  "sources": {
+    "README.md": {
+      "sha256": "41400c5ed6919fa571eff6862e0479784a1457d6d3ae74bd844c47678b8449c0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A greedy pass over the input word. A lone symbol is copied. -/\nprivate def a289004Rewrite : List Bool → List Bool\n  | false :: false :: xs => false :: false :: true :: false :: a289004Rewrite xs\n  | false :: true :: xs => false :: false :: true :: a289004Rewrite xs\n  | true :: false :: xs => false :: true :: false :: a289004Rewrite xs\n  | true :: true :: xs => true :: a289004Rewrite (true :: xs)\n  | [x] => [x]\n  | [] => []\n\nprivate def a289004Word : Nat → List Bool\n  | 0 => [false, false]\n  | n+1 => a289004Rewrite (a289004Word n)\n\nprivate def a289004Length (n : Nat) : Int := (a289004Word n).length\n\n/-- The independent integer sequence from OEIS A289004, indexed from zero. -/\nprivate def a289004Sequence : Nat → Int\n  | 0 => 2\n  | 1 => 4\n  | 2 => 7\n  | 3 => 11\n  | 4 => 18\n  | 5 => 31\n  | 6 => 52\n  | 7 => 89\n  | 8 => 151\n  | 9 => 257\n  | n+10 => 2*a289004Sequence (n+9) - a289004Sequence (n+8) +\n      2*a289004Sequence (n+6) - a289004Sequence (n+5) +\n      a289004Sequence (n+3) - a289004Sequence (n+2) - a289004Sequence n\ntermination_by n => n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, a289004Length n = a289004Sequence n\n",
+    "state": "preparing",
+    "target_digest": "03cc6e59d2dc99eb55fe11aedf08ea6c59cbdbb939d648bf305286218fa3d442"
+  },
+  "target_id": "proposition"
+}
