@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The seed occurs before any rewrite. At the first successor, the single input pair 00 is replaced by 0010.",
+      "clause": "seed-and-iteration",
+      "conclusion": "The zero and successor equations produce exactly the words denoted by the manuscript’s w_0 and w_{n+1}.",
+      "definitions": "The list [false, false] is the binary word 00. Each successor applies one pass to the immediately preceding word.",
+      "dependencies": "The successor case calls a289004Rewrite on the word at the preceding index and uses its resulting list as the next word.",
+      "hypotheses": "The initial word and left-to-right scan are fixed by the manuscript. The index and the scanned word require no additional inputs.",
+      "nonvacuity": "The two-symbol seed and the single-pass rewrite give a concrete word at every finite index.",
+      "quantifiers": "The seed is at index zero and the successor rule defines one word for each natural index.",
+      "scope_and_credit": "A289004 COMMENTS gives the seed and repeated mapping. The pinned archive’s Problem uses the finite scan described by A289001.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A match on a two-symbol suffix emits the whole image and continues on the empty input. A singleton uses a separate equation.",
+      "clause": "matched-pairs",
+      "conclusion": "The pass emits the designated image and continues on the suffix after consuming both input symbols.",
+      "definitions": "False represents 0 and true represents 1. The Lean right-hand sides prepend the images 0010, 001 and 010 respectively.",
+      "dependencies": "The cases recurse on xs, the unread input after the pair. The output prefix is built from literal bits.",
+      "hypotheses": "A pair match requires two symbols at the head of the unread input suffix. Each pattern checks both of them.",
+      "nonvacuity": "The pair 00 occurs at the seed. Each pattern also has a finite binary input on which it applies.",
+      "quantifiers": "The three clauses apply at each scan position where the unread suffix starts with 00, 01 or 10.",
+      "scope_and_credit": "The replacement images come directly from A289004 COMMENTS and are used in the one-pass convention recorded for A289001.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equations return [x] for either value of x and return [] on an empty suffix. Thus a terminal unmatched symbol is retained.",
+      "clause": "unmatched-symbols",
+      "conclusion": "The 11 branch consumes one symbol. The singleton branch returns exactly that symbol and the empty branch returns no symbols.",
+      "definitions": "The only unlisted binary pair is 11. The Lean clause copies its first true and recurses with the second true still unread.",
+      "dependencies": "The fallback is defined by the last three a289004Rewrite equations and works on the unread part of the input word.",
+      "hypotheses": "At an unmatched position with an input symbol remaining, the manuscript requires copying that symbol and advancing one position.",
+      "nonvacuity": "Singleton input is possible for the pass, and a scan can reach one after consuming pairs from an odd-length input.",
+      "quantifiers": "The fallback applies at each position without a listed pair, including at a final singleton of either bit.",
+      "scope_and_credit": "The pinned archive’s A289001 convention copies an unmatched symbol. A293077’s terminal removal concerns a different counting convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial block includes zero and ends at nine. The first term produced by the order-ten recurrence has index ten.",
+      "clause": "initial-vector",
+      "conclusion": "Every position of the displayed vector agrees with the corresponding Lean branch, including 151 at index 8 and 257 at index 9.",
+      "definitions": "The Lean sequence has type Nat → Int and ten corresponding branches giving 2, 4, 7, 11, 18, 31, 52, 89, 151 and 257.",
+      "dependencies": "The ordered term list, OFFSET 0,1 and the MATHEMATICA vector fix the index placement. The recurrence clause uses these values.",
+      "hypotheses": "The independent sequence is specified by its constants and recurrence. Its definition needs no values from the word iteration.",
+      "nonvacuity": "Each initial value is directly supplied as an integer. The ten constants fully seed the subsequent recurrence.",
+      "quantifiers": "The vector fixes the first ten values of the single sequence a, at the consecutive indices zero through nine.",
+      "scope_and_credit": "OEIS A289004 FORMULA prints index 9 twice. The zero-indexed term list and MATHEMATICA vector support the frozen initial block.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n is zero the branch defines a(10) from the initial block. For all later inputs the recursion still uses earlier indices.",
+      "clause": "integer-recurrence",
+      "conclusion": "The n+10 branch uses the same seven terms with the same signs. The offsets 7, 4 and 1 have zero coefficient.",
+      "definitions": "The sequence returns integers, and the coefficients at offsets 9, 8, 6, 5, 3, 2 and 0 are 2, −1, 2, −1, 1, −1 and −1.",
+      "dependencies": "The recursion depends on the initial vector and its own earlier integer values. Signed subtraction is performed in Int.",
+      "hypotheses": "Each argument on the right has smaller index than n+10. The recurrence applies after the ten prescribed initial values.",
+      "nonvacuity": "The fixed initial block and strictly decreasing recursive indices determine an integer value for every input of the recurrence.",
+      "quantifiers": "The manuscript takes one recurrence instance for every nonnegative integer n. A Lean Nat matches the displayed index range.",
+      "scope_and_credit": "A289004 FORMULA starts at index 10. Replacing its left index by n+10 gives the frozen display and agrees with MATHEMATICA.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial list has exactly two entries. A copied terminal symbol remains one entry in the length of the output.",
+      "clause": "length-and-indexing",
+      "conclusion": "The definition of a289004Length gives the manuscript’s integer-valued symbol count at the same index.",
+      "definitions": "List.length counts entries of the finite Boolean word. The declared result type Int views that count as an integer.",
+      "dependencies": "The length uses a289004Word and Mathlib’s natural-to-integer coercion. The OEIS sequence has its own definition.",
+      "hypotheses": "The input is the finite word constructed by the seed and the scan. Its size is the number of binary symbols.",
+      "nonvacuity": "Every iterate is a concrete finite list, so its integer-valued length is defined throughout the entire index domain.",
+      "quantifiers": "The length interpretation holds for the fixed word at each natural index, including the seed at index zero.",
+      "scope_and_credit": "A289004 COMMENTS counts the letters 0 and 1 of a finite iterate. The frozen assumptions specify the integer interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes the seed and all further indices. The interval used in the refutation does not bound the target.",
+      "clause": "universal-equality",
+      "conclusion": "wishpool_target_prop asserts the positive equality at every index. A proof of its negation refutes the conjecture.",
+      "definitions": "The two sides are the integer length of the fixed word and the independently defined A289004 value at the same index.",
+      "dependencies": "The target compares a289004Length with a289004Sequence. Their defining equations supply both sides without assuming equality.",
+      "hypotheses": "The preceding definitions fix both sequences. The conclusion has no additional hypothesis or index cutoff.",
+      "nonvacuity": "The index domain is inhabited and both sides are defined at each index, giving a comparison at every finite iterate.",
+      "quantifiers": "There is one universal quantifier over Nat, corresponding to every nonnegative integer including zero.",
+      "scope_and_credit": "Kimberling posed the all-index claim in A289004 COMMENTS. The pinned TrureTuring result supplies a later Lean disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "af847ea8037e655031611e5035137960aec867b3ade5ffed55ea403190d8ea9f",
+  "repository": "lean4human/L4H-20261210-142016-BB23-KimberlingA289004PellRewriteLengths",
+  "reviewer_operation": "site-review-bcVdj_dAw2WisjQ_ZsPpTYJb55SfU4ONUSbnMHLLn7M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The pinned A289004 COMMENTS paragraph supplies the fixed seed, substitutions, and equality at the nth iterate. The pinned archive explains the finite A289001 scan, including the retained terminal singleton, and the A289004 term list, OFFSET, FORMULA and MATHEMATICA fix the independent sequence. The frozen README and Target.lean cover the seed, pass, fallback, ten initial values, signed recurrence, integer-valued length, and universal equality. FORMULA repeats index 9, with the zero-based term list and explicit initial vector resolving the index of 151. The least-disagreement and corrected-recurrence questions, the adjacent OEIS entries, and the infinite Pell fixed-point theorem have their own scope.",
+  "source_digest": "41400c5ed6919fa571eff6862e0479784a1457d6d3ae74bd844c47678b8449c0",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这条猜想检验一个固定的线性递推式能否描述每次贪心改写后有限字的长度。"
         }
       },
+      "review": {
+        "boundary_cases": "The first word is 00 at index zero. Empty and singleton suffixes are handled explicitly, and an unlisted pair advances by one. The recurrence begins at index ten after the complete ten-value initial block.",
+        "correspondence": {
+          "conclusion": "For every natural index the integer-valued symbol count of the iterated word equals the term of the prescribed sequence at that same index.",
+          "correspondence": "Lean uses finite lists of Bool, maps false to 0 and true to 1, uses Nat for the zero-based indices, and views both sequence values and word lengths in Int. The constructor cases and coefficients agree with the frozen manuscript.",
+          "definitions": "Iterate the three specified binary rewrite rules in one left-to-right pass per step, consuming a pair on a match and copying one symbol otherwise. Define a separately by the zero-based initial vector and the signed order-ten recurrence.",
+          "hypotheses": "The seed is the word 00 at index zero, and each index is a nonnegative integer. The rewrite convention, initial vector, and recurrence are fixed definitions.",
+          "reviewer": "site-review-bcVdj_dAw2WisjQ_ZsPpTYJb55SfU4ONUSbnMHLLn7M",
+          "scope": "The target covers the complete A289004 all-index conjecture. The least disagreement, a corrected recurrence, and the assertions attached to A289035 and A289239 are separate questions.",
+          "source_statement": "The COMMENTS paragraph in OEIS A289004 asks for the asserted equality between the length of the finite nth iterate from 00 and the nth term of the sequence. The pinned archive records the A289001 scan and retention convention."
+        },
+        "dependencies": "The two fixed sequences are defined independently. The target uses Mathlib and finite-list and integer operations. The pinned TrureTuring theorem is cited in the separate proposed disproof.",
+        "domains": "Finite words are lists of binary symbols. The iteration and recurrence indices range over Nat, and lengths and recurrence terms are compared as integers.",
+        "evidence": {
+          "audit_sha256": "97e90a77ca973e414b59217990ae82d17e8154ced2ecbc1db69cacce0c3717f4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "af847ea8037e655031611e5035137960aec867b3ade5ffed55ea403190d8ea9f"
+        },
+        "nonvacuity": "The seed and total pass generate a finite word at every natural index, and the initial block and lower-index recurrence define every sequence term. Thus every index has a concrete comparison.",
+        "preparer": "site-publication-71561f2540521c8cc6c977ffa9b256b4c32834bf",
+        "reviewer": "site-review-bcVdj_dAw2WisjQ_ZsPpTYJb55SfU4ONUSbnMHLLn7M",
+        "source_sha256": "41400c5ed6919fa571eff6862e0479784a1457d6d3ae74bd844c47678b8449c0",
+        "target_digest": "03cc6e59d2dc99eb55fe11aedf08ea6c59cbdbb939d648bf305286218fa3d442"
+      },
       "source": {
         "authors": [
           "Clark Kimberling"
@@ -34,7 +58,7 @@
         "revision": "71561f2540521c8cc6c977ffa9b256b4c32834bf",
         "sha256": "41400c5ed6919fa571eff6862e0479784a1457d6d3ae74bd844c47678b8449c0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "03cc6e59d2dc99eb55fe11aedf08ea6c59cbdbb939d648bf305286218fa3d442"
     }
   }
